@@ -1,13 +1,42 @@
-# CountRight
+<h1 align="center">CountRight</h1>
 
-CountRight is an SDXL-based pipeline for generating counting images, paired with YOLOv9 to evaluate the accuracy of object counts in the generated images.
+<p align="center">
+  An SDXL-based pipeline for count-conditioned image generation with cross-attention refinement.
+</p>
 
-| Method                 |       A picture of five backpacks. <br /> seed=120599        |         A picture of four bowls. <br /> seed=376704          |          A picture of five cows. <br /> seed=36888           |
-| :--------------------- | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
-| **Count Gen**          | <img src="./dataset/sample_pic/CountGen/1.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountGen/2.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountGen/3.png" alt="image-20260923113803291" style="zoom:100%;" /> |
-| **Counting Guidance**  | <img src="./dataset/sample_pic/CountingGuidance/1.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountingGuidance/2.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountingGuidance/3.png" alt="image-20260923113803291" style="zoom:100%;" /> |
-| **Mitigating Count**   | <img src="./dataset/sample_pic/MitigatingCount/1.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/MitigatingCount/2.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/MitigatingCount/3.png" alt="image-20260923113803291" style="zoom:100%;" /> |
-| **Count Right (Ours)** | <img src="./dataset/sample_pic/CountRight/1.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountRight/2.png" alt="image-20260923113803291" style="zoom:100%;" /> | <img src="./dataset/sample_pic/CountRight/3.png" alt="image-20260923113803291" style="zoom:100%;" /> |
+<p align="center">
+  <a href="#demo">Demo</a> ·
+  <a href="#qualitative-comparisons">Qualitative comparisons</a> ·
+  <a href="#environment-setup">Environment</a> ·
+  <a href="#weight-files-download-required">Weights</a> ·
+  <a href="#running">Running</a>
+</p>
+
+## Demo
+
+Cross-attention refinement in action: **cats · target 4 · seed 571692**.
+
+<p align="center">
+  <img src="./dataset/demo/cats_num=4_seed=571692_cross_attn_process.gif" width="100%" alt="Animated target Gaussian, cross-attention refinement, and loss curve for cats" />
+</p>
+
+The overview below shows the full process for the same example: vanilla SDXL and CountRight outputs, mask postprocessing, the target Gaussian, cross-attention before and after refinement, and the loss curve.
+
+<p align="center">
+  <img src="./dataset/demo/cats_num=4_seed=571692_diagram.png" width="100%" alt="Static overview of masks, attention refinement, and image generation for cats" />
+</p>
+
+## Qualitative comparisons
+
+Each row shares the same target count and seed across methods; CountRight is highlighted in the right column. The first row uses the same cats example as the Demo (target 4, seed 571692). Row labels give the requested count, e.g. “A picture of five backpacks.” The last row (cups) shows a case where the initial generation already contains the requested number of objects: CountRight detects the match and returns that image unchanged instead of re-generating it.
+
+<p align="center">
+  <a href="./dataset/figures/comparison_main.jpg">
+    <img src="./dataset/figures/comparison_main.jpg" width="100%" alt="Qualitative comparison of SDXL, CountGen, Counting Guidance, Mitigating Count, and CountRight on twelve count-conditioned prompts" />
+  </a>
+</p>
+
+
 
 ## Running
 
