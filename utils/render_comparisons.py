@@ -8,38 +8,41 @@ OUT = ROOT / "figures"
 
 METHODS = ["SDXL", "CountGen", "Counting Guidance", "Mitigating Count", "CountRight (Ours)"]
 
-def row(obj, n, seed, cg, cgd, mc, cr, sdxl):
-    return (obj, n, seed, [f"{S}/sdxl/{sdxl}", f"{S}/CountGen/{cg}", f"{S}/CountingGuidance/{cgd}",
-                           f"{S}/MitigatingCount/{mc}", f"{S}/CountRight/{cr}"])
+DIRS = ["sdxl", "CountGen", "CountingGuidance", "MitigatingCount", "CountRight"]
+
+def row(obj, n, seed, sdxl, cg, cgd, mc, cr, base=S):
+    return (obj, n, seed, [None if f is None else f"{base}/{d}/{f}" for d, f in zip(DIRS, (sdxl, cg, cgd, mc, cr))])
 
 MAIN = [
-    row("cats", 4, 571692, "4__cat__seed=571692.png", "cats_num=4_seed=571692.png",
-        "cat_num=4_seed=571692.png", "cats_num=4_seed=571692.png", "cats_num=4_seed=571692.png"),
-    row("backpacks", 5, 120599, "1.png", "1.png", "1.png", "1.png", "backpacks_num=5_seed=120599.png"),
-    row("bowls", 4, 376704, "2.png", "2.png", "2.png", "2.png", "bowls_num=4_seed=376704.png"),
-    row("cows", 5, 36888, "3.png", "3.png", "3.png", "3.png", "cows_num=5_seed=36888.png"),
-    row("birds", 3, 506764, "3__bird__seed=506764.png", "birds_num=3_seed=506764.png",
-        "bird_num=3_seed=506764.png", "bird_num=3_seed=506764.png", "birds_num=3_seed=506764.png"),
-    row("cats", 4, 68808, "4__cat__seed=68808.png", "cats_num=4_seed=68808.png",
-        "cat_num=4_seed=68808.png", "cat_num=4_seed=68808.png", "cats_num=4_seed=68808.png"),
-    row("donuts", 4, 69685, "4__donut__seed=69685.png", "donuts_num=4_seed=69685.png",
-        "donut_num=4_seed=69685.png", "donut_num=4_seed=69685.png", "donuts_num=4_seed=69685.png"),
-    row("sheep", 7, 452168, "7__sheep__seed=452168.png", "sheep_num=7_seed=452168.png",
-        "sheep_num=7_seed=452168.png", "sheep_num=7_seed=452168.png", "sheep_num=7_seed=452168.png"),
-    row("ties", 7, 73878, "7__tie__seed=73878.png", "ties_num=7_seed=73878.png",
-        "tie_num=7_seed=73878.png", "tie_num=7_seed=73878.png", "ties_num=7_seed=73878.png"),
+    row("cats", 4, 571692, "cats_num=4_seed=571692.png", "4__cat__seed=571692.png", "cats_num=4_seed=571692.png", "cat_num=4_seed=571692.png", "cats_num=4_seed=571692.png"),
+    row("backpacks", 5, 120599, "backpacks_num=5_seed=120599.png", "1.png", "1.png", "1.png", "1.png"),
+    row("bowls", 4, 376704, "bowls_num=4_seed=376704.png", "2.png", "2.png", "2.png", "2.png"),
+    row("cows", 5, 36888, "cows_num=5_seed=36888.png", "3.png", "3.png", "3.png", "3.png"),
+    row("birds", 3, 506764, "birds_num=3_seed=506764.png", "3__bird__seed=506764.png", "birds_num=3_seed=506764.png", "bird_num=3_seed=506764.png", "bird_num=3_seed=506764.png"),
+    row("cats", 4, 68808, "cats_num=4_seed=68808.png", "4__cat__seed=68808.png", "cats_num=4_seed=68808.png", "cat_num=4_seed=68808.png", "cat_num=4_seed=68808.png"),
+    row("donuts", 4, 69685, "donuts_num=4_seed=69685.png", "4__donut__seed=69685.png", "donuts_num=4_seed=69685.png", "donut_num=4_seed=69685.png", "donut_num=4_seed=69685.png"),
+    row("sheep", 7, 452168, "sheep_num=7_seed=452168.png", "7__sheep__seed=452168.png", "sheep_num=7_seed=452168.png", "sheep_num=7_seed=452168.png", "sheep_num=7_seed=452168.png"),
+    row("ties", 7, 73878, "ties_num=7_seed=73878.png", "7__tie__seed=73878.png", "ties_num=7_seed=73878.png", "tie_num=7_seed=73878.png", "tie_num=7_seed=73878.png"),
 ]
 MORE = [
-    row("backpacks", 5, 733673, "5__backpack__seed=733673.png", "backpacks_num=5_seed=733673.png",
-        "backpack_num=5_seed=733673.png", "backpack_num=5_seed=733673.png", "backpacks_num=5_seed=733673.png"),
-    row("bears", 5, 533025, "5__bear__seed=533025.png", "bears_num=5_seed=533025.png",
-        "bear_num=5_seed=533025.png", "bear_num=5_seed=533025.png", "bears_num=5_seed=533025.png"),
-    row("cups", 5, 595835, "5__cup__seed=595835.png", "cups_num=5_seed=595835.png",
-        "cup_num=5_seed=595835.png", "cup_num=5_seed=595835_vanilla.png", "cups_num=5_seed=595835.png"),
+    row("backpacks", 5, 733673, "backpacks_num=5_seed=733673.png", "5__backpack__seed=733673.png", "backpacks_num=5_seed=733673.png", "backpack_num=5_seed=733673.png", "backpack_num=5_seed=733673.png"),
+    row("bears", 5, 533025, "bears_num=5_seed=533025.png", "5__bear__seed=533025.png", "bears_num=5_seed=533025.png", "bear_num=5_seed=533025.png", "bear_num=5_seed=533025.png"),
+    row("cups", 5, 595835, "cups_num=5_seed=595835.png", "5__cup__seed=595835.png", "cups_num=5_seed=595835.png", "cup_num=5_seed=595835.png", "cup_num=5_seed=595835_vanilla.png"),
 ]
-NOTES = {595835: "already correct:", }
+NOTES = {595835}
 
-WORDS = {3: "three", 4: "four", 5: "five", 7: "seven"}
+# Failure cases: CountRight does not produce the requested count.
+BAD = B = ROOT / "bad_sample_pic"
+BAD_CASES = [
+    row("apples", 10, 194385, "apple_num=10_seed=194385_vanilla.png", "10__apple__seed=194385.png",
+        "apples_num=10_seed=194385.png", "apple_num=10_seed=194385.png", "apple_num=10_seed=194385.png", BAD),
+    row("backpacks", 10, 559129, "backpack_num=10_seed=559129_vanilla.png", "10__backpack__seed=559560.png",
+        "backpacks_num=10_seed=559129.png", "backpack_num=10_seed=559129.png", "backpack_num=10_seed=559129.png", BAD),
+    row("birds", 10, 625203, "bird_num=10_seed=625203_vanilla.png", "10__bird__seed=625203.png",
+        "birds_num=10_seed=625203.png", "bird_num=10_seed=625203.png", "bird_num=10_seed=625203.png", BAD),
+]
+
+WORDS = {3: "three", 4: "four", 5: "five", 7: "seven", 10: "ten"}
 TILE, GAP, LABEL_W, HEAD_H, PAD = 320, 10, 240, 64, 24
 ACCENT = (214, 69, 65)
 
@@ -54,7 +57,7 @@ f_head = font(26, bold=True)
 f_obj = font(28, bold=True)
 f_sub = font(20)
 
-def build(rows, name):
+def build(rows, name, note_seed=NOTES):
     OUT.mkdir(parents=True, exist_ok=True)
     W = PAD * 2 + LABEL_W + 5 * TILE + 4 * GAP
     H = PAD * 2 + HEAD_H + len(rows) * TILE + (len(rows) - 1) * GAP
@@ -72,13 +75,18 @@ def build(rows, name):
                font=f_obj, anchor="rm", fill=(30, 30, 30))
         d.text((PAD + LABEL_W - 20, y + TILE // 2 + 18), f"seed {seed}",
                font=f_sub, anchor="rm", fill=(120, 120, 120))
-        if seed in NOTES:
+        if seed in note_seed:
             d.text((PAD + LABEL_W - 20, y + TILE // 2 + 48), "kept unchanged",
                    font=f_sub, anchor="rm", fill=ACCENT)
         for j, p in enumerate(paths):
+            box = (x0 + j * (TILE + GAP), y)
+            if p is None:   # method output not available for this example
+                d.rectangle([box[0], box[1], box[0] + TILE - 1, box[1] + TILE - 1], fill=(245, 245, 245))
+                d.text((box[0] + TILE // 2, box[1] + TILE // 2), "n/a", font=f_sub, anchor="mm", fill=(150, 150, 150))
+                continue
             with Image.open(p) as source:
                 im = source.convert("RGB").resize((TILE, TILE), Image.LANCZOS)
-            canvas.paste(im, (x0 + j * (TILE + GAP), y))
+            canvas.paste(im, box)
     # frame around Ours column
     ox = x0 + 4 * (TILE + GAP)
     d.rectangle([ox - 5, PAD + HEAD_H - 5, ox + TILE + 4, H - PAD + 4], outline=ACCENT, width=4)
@@ -88,3 +96,4 @@ def build(rows, name):
 
 if __name__ == "__main__":
     build(MAIN + MORE, "comparison_main")
+    build(BAD_CASES, "comparison_bad_cases", note_seed=())

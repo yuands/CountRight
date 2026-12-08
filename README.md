@@ -36,6 +36,21 @@ Each row shares the same target count and seed across methods; CountRight is hig
   </a>
 </p>
 
+<details>
+<summary><b>Bad cases</b></summary>
+<br>
+
+CountRight still fails on some prompts, especially when the requested count is large (e.g. 10). The images below are unfiltered CountRight outputs that do not contain the requested number of objects.
+
+<p align="center">
+  <a href="./dataset/figures/comparison_bad_cases.jpg">
+    <img src="./dataset/figures/comparison_bad_cases.jpg" width="100%" alt="Bad cases where CountRight does not produce the requested count of objects" />
+  </a>
+</p>
+
+</details>
+
+
 
 
 ## Running
