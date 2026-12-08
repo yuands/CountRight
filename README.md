@@ -40,7 +40,7 @@ Each row shares the same target count and seed across methods; CountRight is hig
 <summary><b>Bad cases</b></summary>
 <br>
 
-CountRight still fails on some prompts, especially when the requested count is large (e.g. 10). The images below are unfiltered CountRight outputs that do not contain the requested number of objects.
+CountRight still fails on some prompts. The images below are unfiltered CountRight outputs that do not contain the requested number of objects.
 
 <p align="center">
   <a href="./dataset/figures/comparison_bad_cases.jpg">

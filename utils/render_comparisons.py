@@ -34,8 +34,10 @@ NOTES = {595835}
 # Failure cases: CountRight does not produce the requested count.
 BAD = B = ROOT / "bad_sample_pic"
 BAD_CASES = [
-    row("apples", 10, 194385, "apple_num=10_seed=194385_vanilla.png", "10__apple__seed=194385.png",
-        "apples_num=10_seed=194385.png", "apple_num=10_seed=194385.png", "apple_num=10_seed=194385.png", BAD),
+    row("clocks", 4, 631857, "clock_num=4_seed=631857_vanilla.png", "4__clock__seed=631857.png",
+        "clocks_num=4_seed=631857.png", "clock_num=4_seed=631857.png", "clock_num=4_seed=631857.png", BAD),
+    row("apples", 5, 73943, "apple_num=5_seed=73943_vanilla.png", "5__apple__seed=73943.png",
+        "apples_num=5_seed=73943.png", "apple_num=5_seed=73943.png", "apple_num=5_seed=73943.png", BAD),
     row("backpacks", 10, 559129, "backpack_num=10_seed=559129_vanilla.png", "10__backpack__seed=559560.png",
         "backpacks_num=10_seed=559129.png", "backpack_num=10_seed=559129.png", "backpack_num=10_seed=559129.png", BAD),
     row("birds", 10, 625203, "bird_num=10_seed=625203_vanilla.png", "10__bird__seed=625203.png",
