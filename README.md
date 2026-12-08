@@ -28,6 +28,8 @@ The overview below shows the full process for the same example: vanilla SDXL and
 
 ## Qualitative comparisons
 
+### Comparisons
+
 Each row shares the same target count and seed across methods; CountRight is highlighted in the right column. The first row uses the same cats example as the Demo (target 4, seed 571692). Row labels give the requested count, e.g. “A picture of five backpacks.” The last row (cups) shows a case where the initial generation already contains the requested number of objects: CountRight detects the match and returns that image unchanged instead of re-generating it.
 
 <p align="center">
@@ -37,14 +39,14 @@ Each row shares the same target count and seed across methods; CountRight is hig
 </p>
 
 <details>
-<summary><b>Bad cases</b></summary>
+<summary><b>Failure</b></summary>
 <br>
 
 CountRight still fails on some prompts. The images below are unfiltered CountRight outputs that do not contain the requested number of objects.
 
 <p align="center">
   <a href="./dataset/figures/comparison_bad_cases.jpg">
-    <img src="./dataset/figures/comparison_bad_cases.jpg" width="100%" alt="Bad cases where CountRight does not produce the requested count of objects" />
+    <img src="./dataset/figures/comparison_bad_cases.jpg" width="100%" alt="Failure cases where CountRight does not produce the requested count of objects" />
   </a>
 </p>
 
